@@ -40,7 +40,13 @@ Build outputs stay in ignored third_party source trees until packaging is implem
 
 ## CLEO installation model
 
-CLEO is built as an AML mod. After AML is installed and working in the exact target game, the matching libCLEOMod.so is placed in the game's AML mods directory. CLEO scripts are separate user-selected content; no third-party script packs are bundled here.
+CLEO is built as an AML mod. After AML is installed and working in the exact target game, the matching libCLEOMod.so is placed in the game's AML mods directory. For a shell-accessible target, run:
+
+~~~sh
+bash scripts/stage-cleo-module.sh /path/to/Android/data/com.rockstargames.gtasa/mods
+~~~
+
+The helper backs up a previous copy and verifies the new file. It only copies the CLEO plugin; it does not load AML into the game or bypass Android storage restrictions. CLEO scripts are separate user-selected content; no third-party script packs are bundled here.
 
 Do not install random CLEO scripts. The CLEO project's own README warns that untrusted scripts may damage or delete game data. Use only scripts from sources you trust, inspect their behaviour, and keep a separate save backup. The loader does not silently fetch or run scripts.
 
