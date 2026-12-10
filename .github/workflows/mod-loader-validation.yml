@@ -1,0 +1,22 @@
+name: Mod Loader validation
+
+on:
+  push:
+    branches: [mod-loader]
+  pull_request:
+    branches: [mod-loader]
+
+jobs:
+  catalog-and-import-safety:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python helpers
+        run: python -m py_compile scripts/validate-mod-catalog.py scripts/stage-mod.py
+      - name: Validate catalogue
+        run: python scripts/validate-mod-catalog.py
+      - name: Run staging-helper tests
+        run: python -m unittest discover -s tests -p "test_*.py" -v
