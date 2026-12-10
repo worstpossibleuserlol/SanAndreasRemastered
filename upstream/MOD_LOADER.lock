@@ -1,0 +1,11 @@
+AML_REPOSITORY=https://github.com/RusJJ/AndroidModLoader.git
+AML_COMMIT=dac7077426b16f7454f6a8a5304c5ebad5a2bd0b
+AML_LICENSE=MIT
+CLEO_REPOSITORY=https://github.com/AndroidModLoader/GTA_CLEOMod.git
+CLEO_BRANCH=RUSJJ_CLEO_MOD
+CLEO_COMMIT=1475c8e510e2c4953dfe2937fa45accc52ddfe69
+CLEO_LICENSE=MIT
+TARGET_GAME=Grand Theft Auto: San Andreas classic Android
+RECOMMENDED_VERSION=2.0.0
+AML_SDK_REFERENCE=https://github.com/AndroidModLoader/aml-psdk
+AML_SDK_LICENSE=GPL-3.0 (reference only; not vendored)
