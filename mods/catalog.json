@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "catalogName": "San Andreas Remastered Android Mod Catalog",
+  "recommendation": "Recommended for Grand Theft Auto: San Andreas Version 2.0.0",
+  "targetGame": {
+    "name": "Grand Theft Auto: San Andreas (classic Android)",
+    "version": "2.0.0",
+    "packageName": "com.rockstargames.gtasa",
+    "edition": "classic, not Definitive Edition"
+  },
+  "loader": {
+    "name": "Android Mod Loader (AML)",
+    "repository": "https://github.com/RusJJ/AndroidModLoader",
+    "pinnedCommit": "dac7077426b16f7454f6a8a5304c5ebad5a2bd0b"
+  },
+  "cleo": {
+    "name": "CLEO Library for AML",
+    "repository": "https://github.com/AndroidModLoader/GTA_CLEOMod",
+    "pinnedCommit": "1475c8e510e2c4953dfe2937fa45accc52ddfe69",
+    "sourceBuildAbis": [
+      "armeabi-v7a"
+    ],
+    "testedWithTargetGame": false
+  },
+  "counts": {
+    "total": 32,
+    "byCategory": {
+      "graphics": 4,
+      "weather": 4,
+      "map-expansion": 4,
+      "map-ui": 2,
+      "gameplay-expansion": 1,
+      "ui": 1,
+      "textures": 5,
+      "quality-fixes": 1,
+      "vehicle-textures": 1,
+      "vehicles": 9
+    }
+  },
+  "distributionPolicy": {
+    "archivesBundled": false,
+    "thirdPartyArchivesRedistributed": false,
+    "source": "Original author/source pages only"
+  },
+  "compatibilityPolicy": "Discovery candidates only. Exact compatibility with game 2.0.0 and these pinned runtimes has not been verified on a physical device.",
+  "mods": [
+    {
+      "id": "ps2-graphics-v5",
+      "name": "PS2 Graphics v5.0",
+      "category": "graphics",
+      "summary": "Console-inspired lighting, colour-cycle and texture changes.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/146765-ps2-graphics-v5.0.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 6.46,
+      "installMode": "manual-mixed",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "graphics-overhaul",
+      "notes": "Mixed data, texture and map files; inspect archive and author instructions.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "vgsa-2",
+      "name": "VGSA 2.0 - Realistic Graphics",
+      "category": "graphics",
+      "summary": "Mobile visual pack with revised timecycle, cloud, water and bonus textures.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/134657-vgsa-2.0-realistic-graphics.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 10.4,
+      "installMode": "candidate-loose-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "graphics-overhaul",
+      "notes": "Candidate loose data/texture pack; overlaps other visual overhauls.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "skygfx-mobile",
+      "name": "SkyGFX Mobile",
+      "category": "graphics",
+      "summary": "PS2-style rendering and atmosphere plugin for mobile.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/192496-skygfx-mobile.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 0.2,
+      "installMode": "native-plugin-review",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "graphics-plugin",
+      "notes": "Requires a compatible native plugin; no 2.0.0 device test recorded.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "2dfx-improved",
+      "name": "2dfx Improved",
+      "category": "graphics",
+      "summary": "Restores distant and night lighting effects in the mobile world.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/182657-2dfx-improved.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 17.79,
+      "installMode": "manual-filesystem",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "lighting",
+      "notes": "Author instructions use game data directory; not verified as a drop-in AML mod.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "timecyc-simple-weather",
+      "name": "Timecyc Simple Weather",
+      "category": "weather",
+      "summary": "Simplified weather and sky colour configuration.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/246709-timecyc-simple-weather.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 2.84,
+      "installMode": "candidate-loose-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "timecycle",
+      "notes": "Timecycle candidate; install only one timecycle pack at a time.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "timecyc-realistic",
+      "name": "Timecyc Realistic",
+      "category": "weather",
+      "summary": "Changes weather, sky and lighting colours through the day.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/246127-timecyc-realistic.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 0.01,
+      "installMode": "candidate-loose-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "timecycle",
+      "notes": "Timecycle candidate; install only one timecycle pack at a time.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "sa-projectiv-timecyc",
+      "name": "SA_ProjectIV Timecyc",
+      "category": "weather",
+      "summary": "Darker cinematic palette, street lighting and weather atmosphere.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/241990-sa_projectiv-timecyc.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 0.01,
+      "installMode": "candidate-loose-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "timecycle",
+      "notes": "Timecycle candidate; install only one timecycle pack at a time.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "timecyc-uuk-enb",
+      "name": "Timecyc uuk ENB",
+      "category": "weather",
+      "summary": "Lightweight timecycle edits for sky colours, lighting and contrast.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/242422-timecyc-uuk-enb.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 0.01,
+      "installMode": "candidate-loose-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "timecycle",
+      "notes": "Author describes it as mobile-optimised; compatibility is not independently tested.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "grove-street-mapping",
+      "name": "New Mapping on Grove Street",
+      "category": "map-expansion",
+      "summary": "Adds vendors, fences, poles, cones, trash, stops and trees around Grove Street.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/151929-new-mapping-on-grove-street.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 0.02,
+      "installMode": "candidate-map-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "grove-street-map",
+      "notes": "Archive listing includes IPL map data; inspect paths and test from backup.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "grove-street-mapping-improved",
+      "name": "Improved Mapping on Grove Street",
+      "category": "map-expansion",
+      "summary": "Adds trees and extra street objects around Grove Street.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/165667-improved-mapping-on-grove-street.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 0.01,
+      "installMode": "candidate-map-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "grove-street-map",
+      "notes": "Overlaps the other Grove Street map edit; compare IPL files before combining.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "san-fierro-bus-station",
+      "name": "San Fierro Downtown Bus Station v1.0",
+      "category": "map-expansion",
+      "summary": "Adds a bus station and public-transport scenery in downtown San Fierro.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/249557-san-fierro-downtown-bus-station-v1-0.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 1.39,
+      "installMode": "cleo-dependent",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "san-fierro-bus-station",
+      "notes": "The page describes a CLEO script dependency for animated behaviour; static map files need review.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "gta-united-android",
+      "name": "GTA United v1.2 BETA (Android)",
+      "category": "map-expansion",
+      "summary": "Large map conversion bringing Liberty City and Vice City areas into San Andreas.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/212787-gta-united-v1-2-beta-android.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 455.39,
+      "installMode": "alternate-loader-build",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "total-map-conversion",
+      "notes": "Author describes a modified AML APK and GPU-specific setup; not a normal add-on folder install.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "detailed-map",
+      "name": "Detailed Map",
+      "category": "map-ui",
+      "summary": "Replaces map and minimap artwork with a detailed 3D-style map.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/70328-detailed-map.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 10.37,
+      "installMode": "manual-texture-import",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "radar-map",
+      "notes": "Legacy texture/archive workflow; convert and test before using with any loader.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "3d-map-street-names",
+      "name": "3D Map with Street and District Names",
+      "category": "map-ui",
+      "summary": "Adds street and district labels to map and radar artwork.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/146131-3d-map-with-street-and-district-names.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 55.01,
+      "installMode": "manual-texture-import",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "radar-map",
+      "notes": "Map texture replacement; inspect archive and expected texture cache first.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "menu-new-location",
+      "name": "Menu with New Location",
+      "category": "gameplay-expansion",
+      "summary": "Adds a menu option to choose a city when starting a new game.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/197826-menu-with-new-location.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 0.01,
+      "installMode": "cleo-dependent",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "new-game-menu",
+      "notes": "CLEO script package; script compatibility must be checked before installing.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "new-loading-screens",
+      "name": "New Loading Screens v1.0",
+      "category": "ui",
+      "summary": "Replaces mobile game's loading-screen artwork.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/249559-new-loading-screens-v1-0.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 3.98,
+      "installMode": "manual-texture-import",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "loading-screen",
+      "notes": "Source instructions describe replacing menu textures; keep an original backup.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "hd-roads-sidewalks",
+      "name": "HD Roads and Sidewalks",
+      "category": "textures",
+      "summary": "Higher-detail asphalt, lane markings and sidewalk textures.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/248519-hd-roads-and-sidewalks.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 18.09,
+      "installMode": "manual-texture-import",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "road-textures",
+      "notes": "Source describes TXD/IMG archive editing; not a one-tap loose-file pack.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "parallax-interior",
+      "name": "Parallax Interior Like In High Definition (Mobile)",
+      "category": "textures",
+      "summary": "Makes selected shop/building interiors visible with replacement models and textures.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/202669-parallax-interior-like-in-high.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 84.69,
+      "installMode": "candidate-loose-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "interior-models",
+      "notes": "Source mentions Mod Loader as an install option; exact 2.0.0 compatibility is unverified.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "crystal-gardens-retextured",
+      "name": "Crystal Gardens Retextured",
+      "category": "textures",
+      "summary": "Refreshes selected building and vegetation textures and models.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/150966-crystal-gardens-retextured.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 64,
+      "installMode": "candidate-loose-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "building-vegetation",
+      "notes": "Review replacement paths and conflicts with other building texture packs.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "animated-textures-ps2",
+      "name": "Animated Textures from PS2 for Mobile",
+      "category": "textures",
+      "summary": "Restores animation on selected decorative textures and objects.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/192249-animated-textures-from-ps2-for-mobile.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 1.92,
+      "installMode": "manual-archive-edit",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "animated-textures",
+      "notes": "Source describes IMG/TXD archive edits and texture flags; not suitable for blind installation.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "ps2-texdb-beta",
+      "name": "PS2 Texdb (proper fixes adapted) beta",
+      "category": "textures",
+      "summary": "Large PS2-style texture database replacement.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/221672-ps2-texdb-proper-fixes-adapted-beta.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 287.36,
+      "installMode": "manual-texture-cache",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "texture-database",
+      "notes": "Author restricts reuploads and unapproved edits. External-only; source page references older game build.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "proper-fixes-mobile",
+      "name": "Proper Fixes (Mobile)",
+      "category": "quality-fixes",
+      "summary": "Community mobile bug-fix and world-correction pack.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/221061-proper-fixes-mobile.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 554.56,
+      "installMode": "manual-pack-review",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "game-fixes",
+      "notes": "Large package; verify current release's target game version and install steps.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "hd-vehicle-retexture",
+      "name": "HD Retexture of Original Vehicles",
+      "category": "vehicle-textures",
+      "summary": "High-definition texture refresh for many original vehicles.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/164483-hd-retexture-of-original-vehicles.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 118.84,
+      "installMode": "manual-texture-import",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-textures",
+      "notes": "Large pack; may overlap individual vehicle replacements.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "toyota-supra-jester",
+      "name": "Toyota Supra (Jester replacement)",
+      "category": "vehicles",
+      "summary": "Mobile-adapted Toyota Supra model and textures replacing the Jester slot.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/146779-toyota-supra.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 7.38,
+      "installMode": "candidate-model-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-jester",
+      "notes": "Archive listing identifies Jester model files; check model slot before installing.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "bmw-m4-previon",
+      "name": "BMW M4 Competition 2021",
+      "category": "vehicles",
+      "summary": "Mobile-adapted BMW M4 model with detailed interior and textures.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/161682-bmw-m4-competition-2021.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 5.41,
+      "installMode": "candidate-model-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-previon",
+      "notes": "Archive listing identifies a Previon model; check dependencies and slot.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "bmw-m5-cheetah",
+      "name": "BMW M5 F90 2021 (DFF only)",
+      "category": "vehicles",
+      "summary": "Mobile-ready BMW M5 model replacement.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/168035-bmw-m5-f90-2021-dff-only.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 3.83,
+      "installMode": "candidate-model-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-cheetah",
+      "notes": "DFF-only model replacement; original texture slot expected unless supplied separately.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "mercedes-s202",
+      "name": "Mercedes-Benz C-Class T-Model (S202)",
+      "category": "vehicles",
+      "summary": "Five-door Mercedes C-Class estate replacement model.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/245763-mercedes-benz-c-class-t-model-s202.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 18.57,
+      "installMode": "candidate-model-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-slot-review",
+      "notes": "Check archive vehicle slot and dependencies before enabling.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "mercedes-c220-maybach",
+      "name": "Mercedes-Benz C220 Maybach",
+      "category": "vehicles",
+      "summary": "Maybach-inspired Mercedes sedan model for mobile San Andreas.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/245831-mercedes-benz-c220-maybach.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 3.12,
+      "installMode": "candidate-model-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-slot-review",
+      "notes": "Check replacement slot and texture dependencies before enabling.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "mercedes-amg-gt63s",
+      "name": "Mercedes-Benz AMG GT 63 S (DFF only)",
+      "category": "vehicles",
+      "summary": "Mobile-adapted AMG GT model replacement.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/160932-mercedes-benz-amg-gt-63-s-dff-only.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 3.96,
+      "installMode": "candidate-model-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-elegy-infernus",
+      "notes": "Archive listing identifies Elegy/Infernus model files; may conflict with another replacement.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "toyota-land-cruiser-landstal",
+      "name": "Toyota Land Cruiser",
+      "category": "vehicles",
+      "summary": "Mobile-adapted Land Cruiser model and texture replacement.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/170167-toyota-land-cruiser.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 4.97,
+      "installMode": "candidate-model-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-landstal",
+      "notes": "Archive listing identifies Landstal files; check slot conflicts.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "toyota-land-cruiser-huntley",
+      "name": "Toyota Land Cruiser (DFF only)",
+      "category": "vehicles",
+      "summary": "Land Cruiser model replacement using original game textures.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/145404-toyota-land-cruiser-dff-only.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 4.15,
+      "installMode": "candidate-model-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-huntley",
+      "notes": "DFF-only Huntley slot replacement; not tested with pinned loader.",
+      "distribution": "external-only; fetch from original author page"
+    },
+    {
+      "id": "toyota-land-cruiser-200",
+      "name": "Toyota Land Cruiser 200 (DFF only)",
+      "category": "vehicles",
+      "summary": "Mobile-adapted Land Cruiser 200 model replacement.",
+      "sourceUrl": "https://libertycity.net/files/gta-san-andreas-ios-android/157824-toyota-land-cruiser-200-dff-only.html",
+      "sourceHost": "LibertyCity.net",
+      "listedSizeMiB": 3.59,
+      "installMode": "candidate-model-files",
+      "compatibility": {
+        "targetVersion": "2.0.0",
+        "status": "unverified",
+        "testedOnDevice": false
+      },
+      "conflictGroup": "vehicle-rancher",
+      "notes": "DFF-only Rancher slot replacement; not tested with pinned loader.",
+      "distribution": "external-only; fetch from original author page"
+    }
+  ]
+}
