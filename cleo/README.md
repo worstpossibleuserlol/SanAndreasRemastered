@@ -19,6 +19,8 @@ The CLEO source's Application.mk currently declares armeabi-v7a only. Do not pla
 1. Install and verify AML in the user's own classic GTA SA installation.
 2. Build the CLEO module from the pinned source.
 3. Place the matching libCLEOMod.so in the game's AML mods folder.
+
+For a shell-accessible target, scripts/stage-cleo-module.sh can perform this copy with a backup and post-copy comparison. It refuses target paths that do not end in the classic package's AML mods directory.
 4. Launch and check the AML log for the CLEO module.
 5. Configure the CLEO script location using the CLEO module's settings.
 
