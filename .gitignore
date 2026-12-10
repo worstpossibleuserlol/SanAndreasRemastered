@@ -1,0 +1,58 @@
+# Android / Gradle
+.gradle/
+**/build/
+**/.cxx/
+local.properties
+*.apk
+*.aab
+*.apks
+*.jks
+*.keystore
+
+# Unity generated files
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+.vs/
+*.csproj
+*.sln
+*.suo
+*.user
+*.unityproj
+
+# Native build output
+cmake-build-*/
+out/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+
+# Local game data and proprietary binaries: never commit
+*.obb
+**/libGTASA.so
+**/gta_sa.exe
+**/gta3.img
+**/main.scm
+**/timecyc.dat
+**/models/
+**/texdb/
+**/audio/
+**/userdata/
+**/game-data/
+
+# Local editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+
+# Signing secrets and local credentials
+*.pem
+*.p12
+*.key
+.env
+.env.*
+!*.env.example

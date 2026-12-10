@@ -1,0 +1,10 @@
+# Pinned upstream revisions
+# Update together with scripts/fetch-upstreams.sh and docs/UPSTREAMS.md.
+GTA_REVERSED_ANDROID=https://github.com/gta-android/gta-reversed-android.git
+GTA_REVERSED_ANDROID_REF=9a118fa1b4f58e345622b52a150eccf911c744e1
+SANANDREASUNITY=https://github.com/in0finite/SanAndreasUnity.git
+SANANDREASUNITY_REF=f685c437f48721afc0787f27d22c85d96e8684c7
+GTASA_ANDROID_MATCHING=https://github.com/Almamu/gtasa-android-matching.git
+GTASA_ANDROID_MATCHING_REF=3522df1564fa94741cebb7b71bcb704e87d20e52
+# Licenses: MIT, MIT, GPL-3.0 respectively.
+# These are source-code projects only. No commercial game data is included.
