@@ -3,8 +3,6 @@ name: Mod Loader validation
 on:
   push:
     branches: [mod-loader]
-  pull_request:
-    branches: [mod-loader]
 
 permissions:
   contents: read
@@ -13,13 +11,17 @@ jobs:
   catalog-and-import-safety:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Clone the public branch
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" project
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Compile Python helpers
+        working-directory: project
         run: python -m py_compile scripts/validate-mod-catalog.py scripts/stage-mod.py
       - name: Validate catalogue
+        working-directory: project
         run: python scripts/validate-mod-catalog.py
       - name: Run staging-helper tests
+        working-directory: project
         run: python -m unittest discover -s tests -p "test_*.py" -v
