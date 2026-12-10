@@ -29,18 +29,17 @@ CMakeFiles/
 CMakeCache.txt
 compile_commands.json
 
-# Local game data and proprietary binaries: never commit
+# Local commercial game data and proprietary binaries: never commit
 *.obb
 **/libGTASA.so
 **/gta_sa.exe
 **/gta3.img
 **/main.scm
 **/timecyc.dat
-**/models/
-**/texdb/
-**/audio/
-**/userdata/
-**/game-data/
+/local-game-data/
+/private-game-data/
+/test-game-data/
+/user-game-data/
 
 # Local editor and OS files
 .DS_Store
