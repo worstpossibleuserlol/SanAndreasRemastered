@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [mod-loader]
 
+permissions:
+  contents: read
+
 jobs:
   catalog-and-import-safety:
     runs-on: ubuntu-latest
