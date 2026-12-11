@@ -1,23 +1,18 @@
 # GTA San Andreas Android projects used as references
 
-These projects informed the runtime, CLEO and manager architecture. Only the pinned AML and CLEO sources are fetched by this branch's script. Other links are references and are not copied or silently installed.
+The ARM64 branch uses the Morphe patch source as its patch catalogue and relies on Morphe Manager to do the actual on-device APK patching. Other projects are UI or architecture references only.
 
 | Project | Use here | Compatibility/licensing note |
 |---|---|---|
-| https://github.com/RusJJ/AndroidModLoader | Selected native runtime | MIT; AML PSDK lists GTA SA v2.00 and v2.10 64-bit |
-| https://github.com/AndroidModLoader/GTA_CLEOMod | Selected CLEO module | MIT; AML plugin; source Application.mk builds armeabi-v7a |
-| https://github.com/AndroidModLoader/aml-psdk | Mod SDK reference | GPL-3.0; reference only, not vendored |
-| https://github.com/odeviceblack/aml-bikeflipfix | Example vehicle-handling mod | MIT; exact 2.0.0 compatibility not verified |
-| https://github.com/AndroidModLoader/GTASA_OnlineRadio | Example AML audio add-on | MIT; not installed in this branch |
-| https://github.com/AndroidModLoader/GTASA_PedFuncs | Example ped behaviour add-on | MIT; version-specific changes; not installed |
-| https://github.com/TecoReacviteGaming/GTASA_CLEOVisualObject | CLEO/AML visual-object extension example | MIT; not installed |
-| https://github.com/Geko7490/SA-Engine-Android | Mod Center/launcher UI reference | MIT; README targets classic GTA SA 2.11.311, so not copied into v2.0.0 lane |
-| https://github.com/RAZORRZR0/modloader-android | Alternative folder-based Mod Loader | MIT; targets classic 2.11, not this 2.0.0 recommendation |
+| https://github.com/RAZORRZR0/gtasa-de-morphe-patches | Active patch source | GPL-3.0; classic GTA SA 2.11.311, arm64-v8a; pins AML, CLEO and game patches |
+| https://github.com/MorpheApp/morphe-manager | External patching application | GPL-3.0 with separate branding restrictions; not vendored, not rebranded |
+| https://github.com/Geko7490/SA-Engine-Android | UI reference | MIT; launcher and Mod Center layout patterns; no source copied |
+| https://github.com/RusJJ/AndroidModLoader | Legacy AML reference | MIT; general Android plugin loader, but not the selected exact 2.11.311 patch package |
+| https://github.com/AndroidModLoader/GTA_CLEOMod | Legacy CLEO reference | MIT; old source build declares armeabi-v7a only; disabled for ARM64 |
+| https://github.com/LuJimMods/LuJimCLEO64 | ARM64 CLEO experiment | GPL-3.0; alpha README states script execution is not implemented, so not selected |
 
-## Design ideas adopted
-- Native plugin discovery and dependency metadata from AML.
-- A separate CLEO module rather than treating desktop CLEO files as Android plugins.
-- Categorized Mod Center catalogue, backup/restore concepts and explicit install-result reporting from Android launcher/mod-center projects.
-- Version gates and ABI gates before installing native libraries.
+## UI decisions
 
-No GPL-only reference code is copied into the main project. Every fetched dependency keeps its own license and notices.
+Quick Setup uses an original compact single-action screen inspired by the clarity of Android launcher/Mod Center projects: target game, version and ABI status, one primary setup button, progress feedback and a save-backup warning. It does not copy another project's source or assets.
+
+The Quick Setup APK does not reproduce Morphe's patching UI or bypass its install confirmations. The actual patching UI and APK processing stay inside Morphe Manager.
