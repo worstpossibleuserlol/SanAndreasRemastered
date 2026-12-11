@@ -55,3 +55,5 @@ Thumbs.db
 .env
 .env.*
 !*.env.example
+# External patch source checkout (fetched locally, never vendored here)
+third_party/gtasa-de-morphe-patches/
