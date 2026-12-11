@@ -16,7 +16,7 @@ import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import java.util.Locale;
+import java.util.Enumeration;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
@@ -189,8 +189,12 @@ public final class MainActivity extends Activity {
     private boolean hasArm64NativeInApk(String apkPath) {
         if (apkPath == null || apkPath.isEmpty()) return false;
         try (ZipFile zip = new ZipFile(apkPath)) {
-            return zip.stream().map(ZipEntry::getName)
-                    .anyMatch(name -> name.startsWith("lib/arm64-v8a/") && name.endsWith(".so"));
+            Enumeration<? extends ZipEntry> entries = zip.entries();
+            while (entries.hasMoreElements()) {
+                String name = entries.nextElement().getName();
+                if (name.startsWith("lib/arm64-v8a/") && name.endsWith(".so")) return true;
+            }
+            return false;
         } catch (Exception ignored) {
             return false;
         }
