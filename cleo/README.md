@@ -1,27 +1,23 @@
-# CLEO integration
+# CLEO — ARM64 integration
 
-CLEO is included as the AML-based CLEO Library module, not the old standalone CLEO installer.
+The active ARM64 path does **not** use the older standalone `GTA_CLEOMod` build from the previous 2.0.0 work. That source's checked-in `Application.mk` only declares `armeabi-v7a`.
 
-Upstream: https://github.com/AndroidModLoader/GTA_CLEOMod
-Pin: 1475c8e510e2c4953dfe2937fa45accc52ddfe69
-License: MIT
+Use the CLEO port included in the pinned Morphe patch source:
 
-## Why this implementation
+- Source: https://github.com/RAZORRZR0/gtasa-de-morphe-patches
+- Commit: `daaf81031bf56528ffdf2f128776efbb6ef6c8ce`
+- Patch: **Add CLEO script support**
+- Target: classic GTA SA `2.11.311`, `arm64-v8a`
+- Integration: installed by Morphe as part of the user's patched game APK and its Mod Loader files.
 
-The standalone CLEO-ANDROID 2.0.1 README lists Android 4.1–11 and root access. This branch instead uses the CLEO module designed to load inside AML. The AML plugin SDK lists GTA SA v2.00 as a supported development target.
+## Setup
 
-## Build target
+1. Install Morphe Manager from its official source: https://morphe.software
+2. Open the San Andreas Remastered Quick Setup APK and tap its setup button.
+3. Morphe opens the pinned patch source filtered to `com.rockstargames.gtasa`.
+4. Select classic GTA SA 2.11.311 and enable **Add CLEO script support**. The upstream patch lists CLEO as optional and disabled by default.
+5. Patch the exact original game APK, then install the patched output.
 
-The CLEO source's Application.mk currently declares armeabi-v7a only. Do not place that library in an arm64-v8a folder or claim 64-bit support. Confirm the installed game ABI before installing it.
+The CLEO patch supports the source's classic 2.11 ARM64 target. Do not manually copy the legacy ARMv7 `libCLEOMod.so` into this game.
 
-## Install model
-
-1. Install and verify AML in the user's own classic GTA SA installation.
-2. Build the CLEO module from the pinned source.
-3. Place the matching libCLEOMod.so in the game's AML mods folder.
-
-For a shell-accessible target, scripts/stage-cleo-module.sh can perform this copy with a backup and post-copy comparison. It refuses target paths that do not end in the classic package's AML mods directory.
-4. Launch and check the AML log for the CLEO module.
-5. Configure the CLEO script location using the CLEO module's settings.
-
-No CLEO scripts are bundled. The upstream CLEO README warns that random scripts may damage or delete game data. This project does not auto-download, enable or run unknown script packs.
+No additional CLEO script packs are bundled by San Andreas Remastered. Only use scripts from sources you trust; the upstream CLEO project warns that untrusted scripts can damage game data. Back up saves before patching.
