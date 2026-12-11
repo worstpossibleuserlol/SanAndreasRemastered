@@ -45,9 +45,10 @@ The original repository was created as a public project shell. The current work 
 | Android compatibility plan | Documented |
 | Mobile controls plan | Documented |
 | Build and test plan | Documented |
-| Android application source | Not integrated yet |
-| Reproducible San Andreas Remastered build | Not available yet |
-| Installable San Andreas Remastered APK | Not available yet |
+| Android Quick Setup application source | Integrated on the mod-loader branch |
+| Reproducible Quick Setup APK build | GitHub Actions build workflow passes |
+| Installable Quick Setup APK | Debug-signed release artifact published |
+| Patched GTA SA game APK | Created separately by Morphe Manager from the user's own compatible game APK |
 | Device compatibility results | No results recorded yet |
 
 Please do not interpret a documentation commit, a successful upstream download, a successful Gradle sync, or successful compilation of an upstream project as proof that San Andreas Remastered itself is a playable game.
@@ -294,8 +295,8 @@ All original game content remains the property of its respective rights holders.
 
 ## License status
 
-This repository currently has no single root software license assigned to a completed application, because no application source has been selected or integrated. The downloaded source trees retain their own independent licenses. Read [Upstream projects and license boundaries](docs/UPSTREAMS.md) and each upstream's own license before copying, modifying, or redistributing code.
+The repository does not yet assign a single root license to every project component. The Quick Setup app source, the Morphe GPL-3.0 patch source, and the other upstream references have separate license boundaries. Read [Upstream projects and license boundaries](docs/UPSTREAMS.md) and each upstream's own license before copying, modifying, or redistributing code. Read [Upstream projects and license boundaries](docs/UPSTREAMS.md) and each upstream's own license before copying, modifying, or redistributing code.
 
 ---
 
-**The first milestone is not an APK screenshot. It is a verified, reproducible Android source foundation with clear compatibility and licensing boundaries.**
+**The Quick Setup APK is a launcher, not a patched game. The game is only modified after Morphe completes its local patch/install flow; physical-device launch testing remains outstanding.**
