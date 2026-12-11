@@ -1,26 +1,28 @@
 {
   "schemaVersion": 1,
   "catalogName": "San Andreas Remastered Android Mod Catalog",
-  "recommendation": "Recommended for Grand Theft Auto: San Andreas Version 2.0.0",
+  "recommendation": "Recommended for Grand Theft Auto: San Andreas Version 2.11.311 (ARM64)",
   "targetGame": {
     "name": "Grand Theft Auto: San Andreas (classic Android)",
-    "version": "2.0.0",
+    "version": "2.11.311",
     "packageName": "com.rockstargames.gtasa",
-    "edition": "classic, not Definitive Edition"
+    "edition": "classic, not Definitive Edition",
+    "architecture": "arm64-v8a"
   },
   "loader": {
-    "name": "Android Mod Loader (AML)",
-    "repository": "https://github.com/RusJJ/AndroidModLoader",
-    "pinnedCommit": "dac7077426b16f7454f6a8a5304c5ebad5a2bd0b"
+    "name": "Android Mod Loader (AML), via Morphe patch source",
+    "repository": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches",
+    "pinnedCommit": "daaf81031bf56528ffdf2f128776efbb6ef6c8ce",
+    "patchSourceVersion": "1.7.0",
+    "sourceRuntime": "The patch source bundles the ARM64 AML/Mod Loader libraries into a user-owned GTA SA 2.11.311 APK"
   },
   "cleo": {
-    "name": "CLEO Library for AML",
-    "repository": "https://github.com/AndroidModLoader/GTA_CLEOMod",
-    "pinnedCommit": "1475c8e510e2c4953dfe2937fa45accc52ddfe69",
-    "sourceBuildAbis": [
-      "armeabi-v7a"
-    ],
-    "testedWithTargetGame": false
+    "name": "CLEO Android port for GTA SA classic 2.11 ARM64",
+    "repository": "https://github.com/RAZORRZR0/gtasa-de-morphe-patches",
+    "pinnedCommit": "daaf81031bf56528ffdf2f128776efbb6ef6c8ce",
+    "installMethod": "Morphe patch 'Add CLEO script support'",
+    "architecture": "arm64-v8a",
+    "testedWithThisProjectOnDevice": false
   },
   "counts": {
     "total": 32,
@@ -42,7 +44,7 @@
     "thirdPartyArchivesRedistributed": false,
     "source": "Original author/source pages only"
   },
-  "compatibilityPolicy": "Discovery candidates only. Exact compatibility with game 2.0.0 and these pinned runtimes has not been verified on a physical device.",
+  "compatibilityPolicy": "All community catalogue downloads remain unverified. The integrated Morphe patch source targets classic GTA SA 2.11.311 arm64-v8a. Do not infer that an individual LibertyCity archive is compatible merely because the loader is ARM64.",
   "mods": [
     {
       "id": "ps2-graphics-v5",
@@ -54,9 +56,10 @@
       "listedSizeMiB": 6.46,
       "installMode": "manual-mixed",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "graphics-overhaul",
       "notes": "Mixed data, texture and map files; inspect archive and author instructions.",
@@ -72,9 +75,10 @@
       "listedSizeMiB": 10.4,
       "installMode": "candidate-loose-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "graphics-overhaul",
       "notes": "Candidate loose data/texture pack; overlaps other visual overhauls.",
@@ -90,9 +94,10 @@
       "listedSizeMiB": 0.2,
       "installMode": "native-plugin-review",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "graphics-plugin",
       "notes": "Requires a compatible native plugin; no 2.0.0 device test recorded.",
@@ -108,9 +113,10 @@
       "listedSizeMiB": 17.79,
       "installMode": "manual-filesystem",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "lighting",
       "notes": "Author instructions use game data directory; not verified as a drop-in AML mod.",
@@ -126,9 +132,10 @@
       "listedSizeMiB": 2.84,
       "installMode": "candidate-loose-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "timecycle",
       "notes": "Timecycle candidate; install only one timecycle pack at a time.",
@@ -144,9 +151,10 @@
       "listedSizeMiB": 0.01,
       "installMode": "candidate-loose-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "timecycle",
       "notes": "Timecycle candidate; install only one timecycle pack at a time.",
@@ -162,9 +170,10 @@
       "listedSizeMiB": 0.01,
       "installMode": "candidate-loose-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "timecycle",
       "notes": "Timecycle candidate; install only one timecycle pack at a time.",
@@ -180,9 +189,10 @@
       "listedSizeMiB": 0.01,
       "installMode": "candidate-loose-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "timecycle",
       "notes": "Author describes it as mobile-optimised; compatibility is not independently tested.",
@@ -198,9 +208,10 @@
       "listedSizeMiB": 0.02,
       "installMode": "candidate-map-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "grove-street-map",
       "notes": "Archive listing includes IPL map data; inspect paths and test from backup.",
@@ -216,9 +227,10 @@
       "listedSizeMiB": 0.01,
       "installMode": "candidate-map-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "grove-street-map",
       "notes": "Overlaps the other Grove Street map edit; compare IPL files before combining.",
@@ -234,9 +246,10 @@
       "listedSizeMiB": 1.39,
       "installMode": "cleo-dependent",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "san-fierro-bus-station",
       "notes": "The page describes a CLEO script dependency for animated behaviour; static map files need review.",
@@ -252,9 +265,10 @@
       "listedSizeMiB": 455.39,
       "installMode": "alternate-loader-build",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "total-map-conversion",
       "notes": "Author describes a modified AML APK and GPU-specific setup; not a normal add-on folder install.",
@@ -270,9 +284,10 @@
       "listedSizeMiB": 10.37,
       "installMode": "manual-texture-import",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "radar-map",
       "notes": "Legacy texture/archive workflow; convert and test before using with any loader.",
@@ -288,9 +303,10 @@
       "listedSizeMiB": 55.01,
       "installMode": "manual-texture-import",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "radar-map",
       "notes": "Map texture replacement; inspect archive and expected texture cache first.",
@@ -306,9 +322,10 @@
       "listedSizeMiB": 0.01,
       "installMode": "cleo-dependent",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "new-game-menu",
       "notes": "CLEO script package; script compatibility must be checked before installing.",
@@ -324,9 +341,10 @@
       "listedSizeMiB": 3.98,
       "installMode": "manual-texture-import",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "loading-screen",
       "notes": "Source instructions describe replacing menu textures; keep an original backup.",
@@ -342,9 +360,10 @@
       "listedSizeMiB": 18.09,
       "installMode": "manual-texture-import",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "road-textures",
       "notes": "Source describes TXD/IMG archive editing; not a one-tap loose-file pack.",
@@ -360,9 +379,10 @@
       "listedSizeMiB": 84.69,
       "installMode": "candidate-loose-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "interior-models",
       "notes": "Source mentions Mod Loader as an install option; exact 2.0.0 compatibility is unverified.",
@@ -378,9 +398,10 @@
       "listedSizeMiB": 64,
       "installMode": "candidate-loose-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "building-vegetation",
       "notes": "Review replacement paths and conflicts with other building texture packs.",
@@ -396,9 +417,10 @@
       "listedSizeMiB": 1.92,
       "installMode": "manual-archive-edit",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "animated-textures",
       "notes": "Source describes IMG/TXD archive edits and texture flags; not suitable for blind installation.",
@@ -414,9 +436,10 @@
       "listedSizeMiB": 287.36,
       "installMode": "manual-texture-cache",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "texture-database",
       "notes": "Author restricts reuploads and unapproved edits. External-only; source page references older game build.",
@@ -432,9 +455,10 @@
       "listedSizeMiB": 554.56,
       "installMode": "manual-pack-review",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "game-fixes",
       "notes": "Large package; verify current release's target game version and install steps.",
@@ -450,9 +474,10 @@
       "listedSizeMiB": 118.84,
       "installMode": "manual-texture-import",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-textures",
       "notes": "Large pack; may overlap individual vehicle replacements.",
@@ -468,9 +493,10 @@
       "listedSizeMiB": 7.38,
       "installMode": "candidate-model-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-jester",
       "notes": "Archive listing identifies Jester model files; check model slot before installing.",
@@ -486,9 +512,10 @@
       "listedSizeMiB": 5.41,
       "installMode": "candidate-model-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-previon",
       "notes": "Archive listing identifies a Previon model; check dependencies and slot.",
@@ -504,9 +531,10 @@
       "listedSizeMiB": 3.83,
       "installMode": "candidate-model-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-cheetah",
       "notes": "DFF-only model replacement; original texture slot expected unless supplied separately.",
@@ -522,9 +550,10 @@
       "listedSizeMiB": 18.57,
       "installMode": "candidate-model-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-slot-review",
       "notes": "Check archive vehicle slot and dependencies before enabling.",
@@ -540,9 +569,10 @@
       "listedSizeMiB": 3.12,
       "installMode": "candidate-model-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-slot-review",
       "notes": "Check replacement slot and texture dependencies before enabling.",
@@ -558,9 +588,10 @@
       "listedSizeMiB": 3.96,
       "installMode": "candidate-model-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-elegy-infernus",
       "notes": "Archive listing identifies Elegy/Infernus model files; may conflict with another replacement.",
@@ -576,9 +607,10 @@
       "listedSizeMiB": 4.97,
       "installMode": "candidate-model-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-landstal",
       "notes": "Archive listing identifies Landstal files; check slot conflicts.",
@@ -594,9 +626,10 @@
       "listedSizeMiB": 4.15,
       "installMode": "candidate-model-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-huntley",
       "notes": "DFF-only Huntley slot replacement; not tested with pinned loader.",
@@ -612,9 +645,10 @@
       "listedSizeMiB": 3.59,
       "installMode": "candidate-model-files",
       "compatibility": {
-        "targetVersion": "2.0.0",
+        "targetVersion": "2.11.311 (candidate only)",
         "status": "unverified",
-        "testedOnDevice": false
+        "testedOnDevice": false,
+        "architecture": "arm64-v8a"
       },
       "conflictGroup": "vehicle-rancher",
       "notes": "DFF-only Rancher slot replacement; not tested with pinned loader.",
