@@ -1,26 +1,50 @@
 # Compatibility matrix
 
-| Component | Intended target | Current evidence | Status |
+| Component | ARM64 target | Evidence | Status |
 |---|---|---|---|
-| Game edition | Classic Android GTA SA | Package com.rockstargames.gtasa | Target label only |
-| Recommended game version | 2.0.0 | Explicit project recommendation | Not device-tested |
-| AML runtime | GTA SA Android mod loading | AML PSDK lists GTA SA v2.00 and v2.10 (64-bit) | Source pinned; build not run here |
-| AML ABI | armeabi-v7a and arm64-v8a | AML Application.mk | Build not run here |
-| CLEO module | CLEO Library for AML | CLEO source declares AML dependency | Build not run here |
-| CLEO ABI | armeabi-v7a | CLEO Application.mk | arm64 is not declared |
-| GPU families | Mali, Adreno and others | No device matrix completed | Not certified |
-| Mod catalogue | 32 external sources | Archive versions and target builds vary | All unverified |
+| GTA edition | Classic Android GTA SA | `com.rockstargames.gtasa` | Exact package gate |
+| Game version | `2.11.311` | Morphe patch source v1.7.0 target | Source-declared |
+| ABI | `arm64-v8a` | Morphe patch source stores classic native libraries under `lib/arm64-v8a/` | Source-declared |
+| AML / Mod Loader | ARM64 | Included by Morphe patch source's “Add mod loader” patch | Source-declared |
+| CLEO | ARM64 port for classic 2.11 | Included by “Add CLEO script support” patch | Optional patch; must be selected |
+| PS2 graphics | ARM64 plugin | “Add PS2 graphics” patch | Source-declared |
+| PS2 weather colours | ARM64 data patch | “Use PS2 weather colours” patch | Source-declared |
+| Distant lights | ARM64 plugin | “Add distant lights” patch | Source-declared |
+| Map props | ARM64 plugin/data | “Add extra map props” patch | Source-declared |
+| 32 community catalogue links | Mixed/unspecified versions | Individual pages and archives vary | Unverified |
 
-## Version warning
+## Version split
 
-The separate RAZORRZR0/modloader-android project targets classic Android 2.11 and is not the runtime chosen for this 2.0.0 recommendation. AML is selected because its plugin SDK documentation lists GTA SA v2.00 support.
+- **Active ARM64 path:** classic GTA SA 2.11.311, `arm64-v8a`.
+- **Legacy path:** classic GTA SA 2.0.0 with the older 32-bit CLEO module. This is not an ARM64 native-plugin target.
+- Do not mix ARMv7 `.so` files with an ARM64 game process.
 
-## Required tests
-- Verify installed package and game version are the intended classic release.
-- Build AML for the intended ABI and inspect produced libraries.
-- Verify AML loading on a clean, user-owned copy of the exact 2.0.0 APK.
-- Build CLEO and confirm the 32-bit module is loaded only into a matching ABI.
-- Verify the CLEO menu, a harmless test script, disable/removal and clean relaunch.
-- Test one data-only mod, one map/model mod and one texture pack separately.
-- Test backup, restore, crash recovery and mod conflicts.
-- Repeat on a physical Android device before publishing compatibility claims.
+## Morphe patches available for classic 2.11.311
+
+The pinned v1.7.0 source lists 12 classic-game patches, including:
+
+- Add mod loader
+- Add CLEO script support (optional; off by default)
+- Add PS2 graphics
+- Use PS2 weather colours
+- Add distant lights
+- Add extra map props
+- Raise game limits
+- Speed up rendering
+- Unlock 60 FPS
+- Raise CPU clocks for late frames
+- Show performance overlay (optional)
+- Add benchmark mode (optional)
+
+Some patches have performance or storage trade-offs. Keep the optional benchmark and overlay disabled unless needed.
+
+## Required validation before a compatibility claim
+
+- Verify the installed app is package `com.rockstargames.gtasa`, version `2.11.311`.
+- Confirm the device supports `arm64-v8a`.
+- Use a complete original APK matching the patch source's exact version; avoid an incompatible split bundle.
+- Back up save data before replacing the original signed application.
+- Patch with Morphe, select CLEO explicitly, install the patched output, and verify a clean game launch.
+- Test the Mod Loader menu, one compatible test mod, CLEO menu, disable/removal and save restoration on a physical ARM64 device.
+
+The repository itself has not yet completed those physical-device acceptance tests.
