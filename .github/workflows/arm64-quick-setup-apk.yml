@@ -1,0 +1,65 @@
+name: ARM64 Quick Setup APK
+
+on:
+  push:
+    branches: [mod-loader]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone public branch
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "https://github.com/$GITHUB_REPOSITORY.git" project
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build debug APK
+        run: gradle -p project/android-app --no-daemon clean assembleDebug
+
+      - name: Verify APK package metadata
+        shell: bash
+        run: |
+          APK="project/android-app/app/build/outputs/apk/debug/app-debug.apk"
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep "package: name='com.worstpossibleuserlol.sanandreasremastered.debug'"
+          unzip -t "$APK"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SanAndreasRemastered-ARM64-QuickSetup-APK
+          path: project/android-app/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish debug APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: arm64-quicksetup-v0.2.0-${{ github.run_number }}
+          name: San Andreas Remastered ARM64 Quick Setup v0.2.0-${{ github.run_number }}
+          body: |
+            Debug-signed San Andreas Remastered Quick Setup launcher.
+
+            Target check: classic GTA San Andreas 2.11.311, arm64-v8a.
+            The app opens the pinned Morphe patch source. Morphe Manager performs the actual local game patch and install; it is a separate required app.
+            Back up saves before replacing the game. No Rockstar game files or third-party mod archives are included.
+          files: project/android-app/app/build/outputs/apk/debug/app-debug.apk
