@@ -235,12 +235,13 @@ public final class MainActivity extends Activity {
         return box;
     }
 
-    private void addLabel(LinearLayout parent, String value, int size, int color, boolean bold) {
+    private TextView addLabel(LinearLayout parent, String value, int size, int color, boolean bold) {
         TextView view = text(value, size, color, bold);
         parent.addView(view);
         LinearLayout.LayoutParams p = (LinearLayout.LayoutParams) view.getLayoutParams();
         p.topMargin = dp(5);
         view.setLayoutParams(p);
+        return view;
     }
 
     private TextView text(String value, int size, int color, boolean bold) {
