@@ -12,6 +12,7 @@ The default branch is main. Feature branches should be short-lived, focused, and
 | device-compatibility | ABI, OS version, page size and GPU/device matrix | Reproducible test records |
 | upstream-integration | Update and adapt upstream source dependencies | License review, commit pin, build/test evidence |
 | docs-resources | Guides, resource list, issue templates, contributor docs | Links checked and instructions match repository state |
+| mod-loader | ARM64 Morphe patch source integration and one-button Android Quick Setup for classic GTA SA 2.11.311 | Reproducible launcher APK build; catalogue checks; Morphe patch and physical-device tests separately verified |
 
 ## Rules
 
