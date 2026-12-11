@@ -112,3 +112,13 @@ Do not infer permission to reuse source from a public GitHub repository alone. A
 - Record the new hash and rationale in this document.
 
 Do not update a pinned source just to make it appear current. Reproducibility is more important than always tracking the newest upstream commit.
+
+## ARM64 Mod Loader branch — active external runtime
+
+The `mod-loader` branch uses [RAZORRZR0/gtasa-de-morphe-patches](https://github.com/RAZORRZR0/gtasa-de-morphe-patches), pinned at `daaf81031bf56528ffdf2f128776efbb6ef6c8ce` (release v1.7.0, GPL-3.0). Its classic Android target is the package `com.rockstargames.gtasa`, version `2.11.311`, ABI `arm64-v8a`. It provides patches for the Mod Loader, CLEO, PS2 graphics/weather, distant lights, map props, game limits and performance.
+
+The separate [Morphe Manager](https://github.com/MorpheApp/morphe-manager) application is GPL-3.0 and remains an external dependency. San Andreas Remastered Quick Setup only opens the source deep link; it does not copy Morphe code or patch the commercial game itself.
+
+The older [AndroidModLoader/GTA_CLEOMod](https://github.com/AndroidModLoader/GTA_CLEOMod) branch is not the ARM64 path: its checked-in `Application.mk` declares `armeabi-v7a` only. Its old staging script has been disabled to prevent accidentally using that 32-bit library.
+
+No third-party patch binary is rehosted in this repository. The source is linked and pinned for provenance; users patch their own original game locally through Morphe.
