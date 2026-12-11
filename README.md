@@ -4,9 +4,7 @@
 
 San Andreas Remastered is a community development project focused on making a legally user-supplied copy of Grand Theft Auto: San Andreas work reliably on a broad range of modern Android phones and tablets. The project is intended to improve mobile compatibility, controls, display behavior, stability, loading, performance diagnostics, and maintainability.
 
-> **Project status: foundation and upstream research. There is no San Andreas Remastered APK yet.**
->
-> This repository currently contains project documentation, pinned upstream source references, compatibility plans, and development branches. The Android application source has not yet been selected or integrated. An application build will only be claimed after source integration, a reproducible build, and device testing have been completed.
+> **ARM64 Quick Setup is now in source:** see the [`mod-loader` branch](mod-loader/README.md). It targets classic GTA SA 2.11.311 (arm64-v8a) and hands off to Morphe Manager for the actual local game patch. A successful launcher build is not the same as a verified patched game.
 
 ## What this project is
 
@@ -195,7 +193,7 @@ Branches are work areas, not separate products. A branch does not count as imple
 
 ## Build instructions
 
-At this foundation stage, there is no San Andreas Remastered Android application to build.
+The active `mod-loader` branch contains a small Android Quick Setup launcher. Build it with `gradle -p android-app assembleDebug`; Morphe Manager remains a separate required app and performs the actual patching.
 
 Clone the repository:
 
