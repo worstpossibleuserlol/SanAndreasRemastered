@@ -1,70 +1,69 @@
-# San Andreas Remastered — Mod Loader
+# San Andreas Remastered — ARM64 Mod Loader
 
-**Recommended for Grand Theft Auto: San Andreas Version 2.0.0**
+**Recommended for Grand Theft Auto: San Andreas Version 2.11.311 (ARM64 / arm64-v8a).**
 
-This branch uses Android Mod Loader (AML) as its native mod runtime and adds an AML-based CLEO module. It targets the classic Android game, not the Definitive Edition.
+This is the active 64-bit lane. The earlier GTA SA 2.0.0 / standalone CLEO route is legacy 32-bit guidance and is not compatible with 64-bit native game plugins.
 
-## Included
-- AML source pinned to an upstream commit.
-- CLEO-for-AML source pinned to an upstream commit.
-- Fetch and native build scripts for AML and CLEO.
-- A 32-entry catalogue covering graphics, weather, map expansions, UI, textures, fixes and vehicles.
-- A safe local ZIP/folder staging helper for non-executable game assets.
-- Compatibility notes and references to other GTA Android mod projects.
+## Selected runtime
 
-## How the loader works
+This branch uses the maintained Morphe patch source:
 
-AML loads native Android .so mods into the game. AML documents the game-side mod directory as Android/data/com.rockstargames.gtasa/mods/. AML also documents an internal fallback directory. CLEO is supplied as an AML mod named CLEO Library; it adds CLEO script support to the AML runtime.
+- Source: https://github.com/RAZORRZR0/gtasa-de-morphe-patches
+- Pinned source commit: `daaf81031bf56528ffdf2f128776efbb6ef6c8ce`
+- Source release: `v1.7.0`
+- Target package: `com.rockstargames.gtasa`
+- Target version: `2.11.311`
+- Target ABI: `arm64-v8a`
 
-The runtime itself must be loaded by the game. AML upstream documentation describes an APK/Dex loading integration. This branch fetches and builds source, but does not patch an arbitrary game APK: the exact v2.0.0 Java entrypoint, APK layout, signing and split-package state must be validated against the user's own installation first.
+For classic GTA SA, the patch source provides an ARM64 AML/Mod Loader, a Mod Loader menu, and a CLEO Android port for this exact target. It also provides PS2 graphics, PS2 weather colours, distant lights, map props, a game-limit adjuster, performance improvements, a frame-rate patch and an optional performance overlay.
 
-## Fetch sources
-Run from repository root:
+The old standalone `AndroidModLoader/GTA_CLEOMod` source in the legacy notes has an `Application.mk` that only declares `armeabi-v7a`. Do not stage that `libCLEOMod.so` into the ARM64 game. The old source is not used by the active ARM64 installer path.
 
-~~~sh
-bash scripts/fetch-modloader-sources.sh
-~~~
+## One-button setup APK
 
-The script checks out exact commits from upstream/MOD_LOADER.lock and initializes nested submodules.
+The Android project in `android-app/` builds **San Andreas Remastered Quick Setup**. It has a startup loading screen and one main button. It checks for:
 
-## Build
-Install Android NDK, set ANDROID_NDK to its directory, then run:
+- an ARM64-capable Android device;
+- the classic GTA SA package `com.rockstargames.gtasa`;
+- exact game version `2.11.311`.
 
-~~~sh
-ANDROID_NDK=/path/to/ndk bash scripts/build-modloader.sh
-~~~
+When those checks pass, the button opens the official Morphe add-source link for the pinned patch source, filtered to the GTA SA classic package:
 
-AML's Application.mk lists armeabi-v7a and arm64-v8a. CLEO's Application.mk lists armeabi-v7a only. The build script respects those upstream ABI definitions; it does not relabel a 32-bit CLEO binary as arm64.
+`https://morphe.software/add-source?github=RAZORRZR0/gtasa-de-morphe-patches&app=com.rockstargames.gtasa`
 
-Build outputs stay in ignored third_party source trees until packaging is implemented and tested. This is source/build integration, not a released APK.
+**Important:** Quick Setup is a launcher/handoff APK, not the patching engine. Morphe Manager must be installed. Morphe performs the bytecode patching and Android installation locally on the device. In Morphe, choose classic GTA SA 2.11.311, enable **Add CLEO script support**, review the selected patches, then patch and install. The Morphe patch source marks CLEO optional by default, so the user must explicitly enable it.
 
-## CLEO installation model
+Morphe's simple patching mode is designed to reduce setup steps, but it still requires the exact original APK and a final install confirmation. Back up GTA SA saves before patching: replacing a game build signed by Rockstar with a separately signed patched build can require uninstalling the original and may remove local app data.
 
-CLEO is built as an AML mod. After AML is installed and working in the exact target game, the matching libCLEOMod.so is placed in the game's AML mods directory. For a shell-accessible target, run:
+## Build the APK
 
-~~~sh
-bash scripts/stage-cleo-module.sh /path/to/Android/data/com.rockstargames.gtasa/mods
-~~~
+From the repository root:
 
-The helper backs up a previous copy and verifies the new file. It only copies the CLEO plugin; it does not load AML into the game or bypass Android storage restrictions. CLEO scripts are separate user-selected content; no third-party script packs are bundled here.
+```sh
+gradle -p android-app assembleDebug
+```
 
-Do not install random CLEO scripts. The CLEO project's own README warns that untrusted scripts may damage or delete game data. Use only scripts from sources you trust, inspect their behaviour, and keep a separate save backup. The loader does not silently fetch or run scripts.
+The APK is created at:
 
-## Mod catalogue
-Open mods/catalog.json. It has 32 external entries. Each includes source page, category, suggested install mode, conflict group and an explicit unverified compatibility state.
+`android-app/app/build/outputs/apk/debug/app-debug.apk`
 
-Not every item is a folder-ready AML plugin. Some require manual texture-cache work, another loader or CLEO support. The catalogue does not call them one-click installs.
+GitHub Actions also builds and publishes a downloadable debug APK for pushes to this branch. The APK contains no Rockstar files, no third-party mod archives, and no native game libraries; the ARM64 game patches are supplied by the external Morphe patch source.
 
-## Android storage
-On Android 11+, ordinary apps cannot write another app's Android/data folder through the normal document picker. A companion app must use a separately supported, user-authorized mechanism or stop with an error. This branch's staging helper is a desktop/local tool; it does not bypass Android scoped storage.
+## The 32-mod catalogue
 
-Never show installed/success unless files were actually written and verified. Back up game data and saves first. Add one mod at a time and read AML/CLEO logs after launch.
+Open `mods/catalog.json`. It contains 32 external community mod pages across graphics, weather, maps, textures, UI/fixes and vehicles. They are source links only. They are not all included in the Morphe patch bundle and have not been verified against 2.11.311. Do not treat catalogue entries as one-tap compatible until each archive is checked and tested.
 
-## Current limitations
-- No installable companion APK or polished Mod Center UI is built in this branch.
-- No game APK, OBB, save data, community mod archives or CLEO script packs are included.
-- AML and CLEO sources have not been compiled in this environment.
-- No 2.0.0 physical-device compatibility test has been completed.
-- No universal injection method is claimed for all GTA SA APKs.
+## Android storage and distribution
 
-See mod-loader/COMPATIBILITY.md, cleo/README.md and docs/COMMUNITY_PROJECTS.md.
+Morphe patches a user-provided game APK locally. This repository does not download, bundle or redistribute GTA SA APKs, OBBs, saves or proprietary game assets. It also does not rehost the third-party community mod archives.
+
+The Quick Setup APK itself requests no broad storage permission. It only checks the installed package/version and opens the Morphe app link. The actual patch and install flow is performed by Morphe and Android.
+
+## Current limits
+
+- No physical-device install test has been completed by this repository.
+- The 32 extra catalogue entries are unverified; the Morphe source's included patch set is the verified-by-source ARM64 target list.
+- The quick setup app cannot report “installed” because Morphe owns the patch/install process. It only hands off to Morphe.
+- The previous 2.0.0 / ARMv7 documentation is retained as legacy reference, not the recommended ARM64 path.
+
+See [ARM64 support](../docs/ARM64_SUPPORT.md), [CLEO notes](../cleo/README.md), [compatibility matrix](COMPATIBILITY.md), and [community projects](../docs/COMMUNITY_PROJECTS.md).
