@@ -210,7 +210,7 @@ public final class MainActivity extends Activity {
         Intent intent = new Intent(Intent.ACTION_VIEW, target);
         try {
             startActivity(intent);
-            progressText.setText("Morphe opened. Finish the patch and install in Morphe.");
+            progressText.setText("Patch source opened. Continue in Morphe Manager. If a webpage appears, install or open Morphe Manager first.");
         } catch (Exception noHandler) {
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(MORPHE_HOME)));
